@@ -23,6 +23,8 @@ period <- 12                    # 12 monthly, 4 quarterly, NULL for none
 h <- sum(is.na(y))
 cat("Holdout test (last", h, "observed values of y hidden):\n")
 print(round(holdout_test(y, x, period, h = h), 3))
+# If the seasonal pattern of your series changes over the years, add
+# drifting = TRUE to score the versions that allow for it as well.
 
 # 2. Fit on everything and predict the real gap.
 fit <- fit_regression(y, x, period)    # or fit_sutse(y, x, period)

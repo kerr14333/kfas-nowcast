@@ -5,13 +5,7 @@
 # predicted three ways. Writes results/simulation.csv.
 
 source("R/models.R")
-
-simulate_pair <- function(n, rho, sd_level = 1, sd_y = 1, sd_x = 1) {
-  e1 <- rnorm(n)
-  e2 <- rho * e1 + sqrt(1 - rho^2) * rnorm(n)
-  list(y = cumsum(sd_level * e1) + rnorm(n, sd = sd_y),
-       x = cumsum(sd_level * e2) + rnorm(n, sd = sd_x))
-}
+source("R/dgp.R")
 
 n <- 150
 h <- 12

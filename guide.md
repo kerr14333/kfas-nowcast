@@ -355,7 +355,7 @@ $V_t$ of that estimate. The full prediction and its variance are
 $$
 \begin{aligned}
 \hat{y}_t &= \mathbf{z}_y' \hat{\boldsymbol{\alpha}}_t + \beta_\varepsilon \left( x_t - \mathbf{z}_x' \hat{\boldsymbol{\alpha}}_t \right) \\
-\operatorname{Var}(y_t - \hat{y}_t) &= (\mathbf{z}_y - \beta_\varepsilon \mathbf{z}_x)' \, V_t \, (\mathbf{z}_y - \beta_\varepsilon \mathbf{z}_x) + \sigma^2_{\varepsilon,y} - \frac{\sigma^2_{\varepsilon,yx}}{\sigma^2_{\varepsilon,x}}
+\mathrm{Var}(y_t - \hat{y}_t) &= (\mathbf{z}_y - \beta_\varepsilon \mathbf{z}_x)' V_t (\mathbf{z}_y - \beta_\varepsilon \mathbf{z}_x) + \sigma^2_{\varepsilon,y} - \frac{\sigma^2_{\varepsilon,yx}}{\sigma^2_{\varepsilon,x}}
 \end{aligned}
 $$
 
@@ -371,7 +371,7 @@ The new irregular $\varepsilon_{y,t} - \beta_\varepsilon \varepsilon_{x,t}$ is
 uncorrelated with $\varepsilon_{x,t}$ by the choice of $\beta_\varepsilon$, and
 has variance
 $\sigma^2_{\varepsilon,y} - \sigma^2_{\varepsilon,yx} / \sigma^2_{\varepsilon,x}$.
-So the pair $(y_t - \beta_\varepsilon x_t, \; x_t)$ follows a joint model with
+So the pair $(y_t - \beta_\varepsilon x_t, x_t)$ follows a joint model with
 uncorrelated irregulars, in which the signal is the best prediction of a
 missing value. Predicting $y_t - \beta_\varepsilon x_t$ in that model and
 adding $\beta_\varepsilon x_t$ back gives the two lines above. `predict_joint`
@@ -468,7 +468,7 @@ $$
 y_t &= \mu_{y,t} + \varepsilon_{y,t}, & \mu_{y,t+1} &= \mu_{y,t} + \eta_{y,t} \\
 x_t &= \mu_{x,t} + \varepsilon_{x,t}, & \mu_{x,t+1} &= \mu_{x,t} + \eta_{x,t}
 \end{aligned}
-\qquad \operatorname{corr}(\eta_{y,t}, \eta_{x,t}) = \rho
+\qquad \mathrm{corr}(\eta_{y,t}, \eta_{x,t}) = \rho
 $$
 
 Two settings vary:
@@ -748,7 +748,7 @@ $$
 y_t &= \mu_{y,t} + \gamma_{y,t} + \varepsilon_{y,t}, & \gamma_{y,t+1} &= -\sum_{j=0}^{10} \gamma_{y,t-j} + \omega_{y,t} \\
 x_t &= \mu_{x,t} + \gamma_{x,t} + \varepsilon_{x,t}, & \gamma_{x,t+1} &= -\sum_{j=0}^{10} \gamma_{x,t-j} + \omega_{x,t}
 \end{aligned}
-\qquad \operatorname{corr}(\omega_{y,t}, \omega_{x,t}) = \rho_\omega
+\qquad \mathrm{corr}(\omega_{y,t}, \omega_{x,t}) = \rho_\omega
 $$
 
 with random-walk levels as in the earlier simulation. Two settings vary:
@@ -861,7 +861,7 @@ to a variance $P_T$ at the last observed month $T$, the prediction error $k$
 months on has variance
 
 $$
-\operatorname{Var}(y_{T+k} - \hat{y}_{T+k}) = P_T + k \sigma^2_\eta + \sigma^2_\varepsilon
+\mathrm{Var}(y_{T+k} - \hat{y}_{T+k}) = P_T + k \sigma^2_\eta + \sigma^2_\varepsilon
 $$
 
 It grows by $\sigma^2_\eta$ every month. The same formula holds for the
@@ -910,7 +910,7 @@ coefficient is pulled towards zero. For a regression of the monthly change in
 tends to
 
 $$
-\frac{\operatorname{Cov}(\Delta y_t, \Delta x_t)}{\operatorname{Var}(\Delta x_t)} = \frac{\rho \, \sigma^2_\eta}{\sigma^2_\eta + 2 \sigma^2_{\varepsilon,x}}
+\frac{\mathrm{Cov}(\Delta y_t, \Delta x_t)}{\mathrm{Var}(\Delta x_t)} = \frac{\rho \sigma^2_\eta}{\sigma^2_\eta + 2 \sigma^2_{\varepsilon,x}}
 $$
 
 when the two level disturbances share the variance $\sigma^2_\eta$. With
@@ -1149,13 +1149,13 @@ $\bar y_t = \tfrac{1}{2}(\hat y^R_t + \hat y^J_t)$. Writing $e^R$ and $e^J$
 for the two prediction errors, the error of the average is their mean, so
 
 $$
-\text{MSE}_{\text{avg}} = \tfrac{1}{4} \left( \text{MSE}_R + \text{MSE}_J + 2 \, \mathrm{E}[e^R e^J] \right) \le \tfrac{1}{2} \left( \text{MSE}_R + \text{MSE}_J \right)
+\text{MSE}_{\text{avg}} = \tfrac{1}{4} \left( \text{MSE}_R + \text{MSE}_J + 2 \mathrm{E}[e^R e^J] \right) \le \tfrac{1}{2} \left( \text{MSE}_R + \text{MSE}_J \right)
 $$
 
 The inequality holds because
 
 $$
-\mathrm{E}[e^R e^J] \le \sqrt{\text{MSE}_R \, \text{MSE}_J} \le \tfrac{1}{2} \left( \text{MSE}_R + \text{MSE}_J \right)
+\mathrm{E}[e^R e^J] \le \sqrt{\text{MSE}_R \text{MSE}_J} \le \tfrac{1}{2} \left( \text{MSE}_R + \text{MSE}_J \right)
 $$
 
 The MSE of the average is never above the mean of the two models' MSEs, and
@@ -1163,7 +1163,7 @@ you do not have to know which model is the better one. It beats the better one,
 say the regression, only if
 
 $$
-\text{MSE}_J + 2 \, \mathrm{E}[e^R e^J] < 3 \, \text{MSE}_R
+\text{MSE}_J + 2 \mathrm{E}[e^R e^J] < 3 \text{MSE}_R
 $$
 
 which needs errors that are similar in size and not strongly correlated. Both
@@ -1251,7 +1251,7 @@ large-sample covariance matrix, the inverse of the Hessian of the negative
 log-likelihood:
 
 $$
-\psi \sim N(\hat{\psi}, \Sigma_\psi), \qquad \Sigma_\psi = \left[ -\frac{\partial^2 \log L(\psi)}{\partial \psi \, \partial \psi'} \right]^{-1}_{\psi = \hat{\psi}}
+\psi \sim N(\hat{\psi}, \Sigma_\psi), \qquad \Sigma_\psi = \left[ -\frac{\partial^2 \log L(\psi)}{\partial \psi \partial \psi'} \right]^{-1}_{\psi = \hat{\psi}}
 $$
 
 For any one value of $\psi$, KFAS gives a prediction $m_t(\psi)$ and a
@@ -1259,7 +1259,7 @@ prediction variance $s^2_t(\psi)$ for each hidden month. Over the uncertainty
 in $\psi$ the law of total variance gives
 
 $$
-\operatorname{Var}(y_t \mid \text{data}) = \mathrm{E}_\psi \left[ s^2_t(\psi) \right] + \operatorname{Var}_\psi \left[ m_t(\psi) \right]
+\mathrm{Var}(y_t \mid \text{data}) = \mathrm{E}_\psi \left[ s^2_t(\psi) \right] + \mathrm{Var}_\psi \left[ m_t(\psi) \right]
 $$
 
 `predict_uncertain` draws 100 values of $\psi$, computes $m_t$ and $s^2_t$ for
@@ -1536,7 +1536,7 @@ Remove the level from each series and suppose that what is left of `y` is a
 fixed multiple of what is left of `x`:
 
 $$
-\gamma_{y,t} = \lambda \, \gamma_{x,t}
+\gamma_{y,t} = \lambda \gamma_{x,t}
 $$
 
 A $\lambda$ of 1 says the two series have the same seasonal swings, 2 says
@@ -1559,7 +1559,7 @@ $\hat\gamma_{x,t}$. Then fit
 
 $$
 \begin{aligned}
-y_t &= \lambda \, \hat{\gamma}_{x,t} + \mu_t + \varepsilon_t, & \varepsilon_t &\sim N(0, \sigma^2_\varepsilon) \\
+y_t &= \lambda \hat{\gamma}_{x,t} + \mu_t + \varepsilon_t, & \varepsilon_t &\sim N(0, \sigma^2_\varepsilon) \\
 \mu_{t+1} &= \mu_t + \eta_t, & \eta_t &\sim N(0, \sigma^2_\eta)
 \end{aligned}
 $$
@@ -1583,7 +1583,7 @@ borrow$lambda
 `pieces = "all"`, also puts the level and irregular of `x` in as regressors:
 
 $$
-y_t = \beta_\mu \hat{\mu}_{x,t} + \beta_\varepsilon \hat{\varepsilon}_{x,t} + \lambda \, \hat{\gamma}_{x,t} + \mu_t + \varepsilon_t
+y_t = \beta_\mu \hat{\mu}_{x,t} + \beta_\varepsilon \hat{\varepsilon}_{x,t} + \lambda \hat{\gamma}_{x,t} + \mu_t + \varepsilon_t
 $$
 
 That is the split regression with a drifting pattern, minus the seasonal
@@ -1623,7 +1623,7 @@ Write the pattern of `y` as the rescaled pattern of `x` plus whatever is left
 over:
 
 $$
-\gamma_{y,t} = \lambda \, \gamma_{x,t} + \delta_t
+\gamma_{y,t} = \lambda \gamma_{x,t} + \delta_t
 $$
 
 The leftover $\delta_t$ repeats every year, and the model has no term for it.
@@ -1794,7 +1794,7 @@ reveals the part of each disturbance that it shares, and no more. For two
 level disturbances with correlation $\rho$:
 
 $$
-\operatorname{Var}(\eta_{y,t} \mid \eta_{x,t}) = \sigma^2_\eta (1 - \rho^2)
+\mathrm{Var}(\eta_{y,t} \mid \eta_{x,t}) = \sigma^2_\eta (1 - \rho^2)
 $$
 
 So even an `x` whose level is known exactly leaves $\sqrt{1 - \rho^2}$ of the
@@ -1838,7 +1838,7 @@ month earlier and all but two terms cancel:
 $$
 \gamma_{t+1} - \gamma_{t-11} = \omega_t - \omega_{t-1}
 \qquad \Longrightarrow \qquad
-\operatorname{Var}(\gamma_{t+1} - \gamma_{t-11}) = 2 \sigma^2_\omega
+\mathrm{Var}(\gamma_{t+1} - \gamma_{t-11}) = 2 \sigma^2_\omega
 $$
 
 The seasonal effect of a month differs from the same month a year earlier by
@@ -1913,7 +1913,7 @@ The common level shows how the damage arises. Two levels with correlation
 $\rho$ drift apart by
 
 $$
-\operatorname{Var}\left( (\mu_{y,t+k} - \mu_{x,t+k}) - (\mu_{y,t} - \mu_{x,t}) \right) = 2 \sigma^2_\eta (1 - \rho) \, k
+\mathrm{Var}\left( (\mu_{y,t+k} - \mu_{x,t+k}) - (\mu_{y,t} - \mu_{x,t}) \right) = 2 \sigma^2_\eta (1 - \rho) k
 $$
 
 over $k$ months. At $\rho = 0.95$ and $\sigma_\eta = 1$ that is $0.1 k$. Over

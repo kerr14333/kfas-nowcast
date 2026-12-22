@@ -368,9 +368,31 @@ y_t - \beta_\varepsilon x_t = (\mathbf{z}_y - \beta_\varepsilon \mathbf{z}_x)' \
 $$
 
 The new irregular $\varepsilon_{y,t} - \beta_\varepsilon \varepsilon_{x,t}$ is
-uncorrelated with $\varepsilon_{x,t}$ by the choice of $\beta_\varepsilon$, and
-has variance
-$\sigma^2_{\varepsilon,y} - \sigma^2_{\varepsilon,yx} / \sigma^2_{\varepsilon,x}$.
+uncorrelated with $\varepsilon_{x,t}$ by the choice of $\beta_\varepsilon$.
+Work out the covariance and put in
+$\beta_\varepsilon = \sigma_{\varepsilon,yx} / \sigma^2_{\varepsilon,x}$:
+
+$$
+\begin{aligned}
+\mathrm{Cov}(\varepsilon_{y,t} - \beta_\varepsilon \varepsilon_{x,t}, \varepsilon_{x,t}) &= \mathrm{Cov}(\varepsilon_{y,t}, \varepsilon_{x,t}) - \beta_\varepsilon \mathrm{Var}(\varepsilon_{x,t}) \\
+&= \sigma_{\varepsilon,yx} - \frac{\sigma_{\varepsilon,yx}}{\sigma^2_{\varepsilon,x}} \sigma^2_{\varepsilon,x} = 0
+\end{aligned}
+$$
+
+This is the same reason the residual from a least squares regression is
+uncorrelated with the regressor: $\beta_\varepsilon$ is the slope from
+regressing $\varepsilon_{y,t}$ on $\varepsilon_{x,t}$, and subtracting
+$\beta_\varepsilon \varepsilon_{x,t}$ removes everything in
+$\varepsilon_{y,t}$ that moves in line with $\varepsilon_{x,t}$. The variance of
+what remains is
+
+$$
+\begin{aligned}
+\mathrm{Var}(\varepsilon_{y,t} - \beta_\varepsilon \varepsilon_{x,t}) &= \sigma^2_{\varepsilon,y} - 2 \beta_\varepsilon \sigma_{\varepsilon,yx} + \beta_\varepsilon^2 \sigma^2_{\varepsilon,x} \\
+&= \sigma^2_{\varepsilon,y} - \frac{\sigma^2_{\varepsilon,yx}}{\sigma^2_{\varepsilon,x}}
+\end{aligned}
+$$
+
 So the pair $(y_t - \beta_\varepsilon x_t, x_t)$ follows a joint model with
 uncorrelated irregulars, in which the signal is the best prediction of a
 missing value. Predicting $y_t - \beta_\varepsilon x_t$ in that model and

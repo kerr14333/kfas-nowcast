@@ -2,3 +2,7 @@
 .RData
 .Rproj.user
 Rplots.pdf
+
+# Proprietary data, downloaded by practice/get_data.R and not redistributed
+practice/data/home_prices.csv
+practice/data/rent.csv

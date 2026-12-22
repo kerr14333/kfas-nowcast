@@ -32,6 +32,7 @@ code.
 | `R/check_starts.R` | Check of how starting values affect a drifting seasonal fit. |
 | `R/dgp.R` | The simulated series the simulations share. |
 | `results/` | Saved output of the backtest and simulations. |
+| [`practice/`](practice/README.md) | Twelve more pairs of series to practise on, without answers. |
 
 ## Running it
 

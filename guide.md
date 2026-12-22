@@ -2104,6 +2104,30 @@ More than two series in the joint model. Route 2 extends by adding columns to
 series the regression, which takes a matrix of them, is usually the practical
 choice.
 
+## Conclusions
+
+How closely the two series are related matters more than which route links them.
+In the simulations a level correlation of 0.5 cut the error by less than a
+tenth, and the large gains came at 0.8 and above. On the seat belt data the
+gain came mostly from correlated irregulars, and there the simple regression
+cut the error to 0.71 of the
+baseline's.
+
+I would start with the regression and move to the split regression if `x` is
+noisy and there are many years of `y`. In these tests the joint model was
+never clearly more accurate than the split regression, and it was harder to
+fit. Its main advantages are that it copes with missing values in `x` and
+shows how the components of the two series are related.
+
+I would not force the two series to share a level or a seasonal pattern
+unless something other than the data says they do. Those restrictions gained
+little when they were true and did the most damage when they were false.
+
+A holdout test shows whether `x` helped in the past. It cannot show that the
+relationship held during the gap, and the seat belt law is a reminder of how
+wrong the predictions can be, with narrow intervals, when it did not. That
+judgement has to come from someone who knows the series.
+
 ## References
 
 Durbin, J. and Koopman, S. J. (2012). *Time Series Analysis by State Space
